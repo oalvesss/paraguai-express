@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paraguai Express - Achadinhos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="faixa">
+    <span>🔥 PROMOÇÃO RELÂMPAGO • TUDO ORIGINAL • QUASE • FRETE: O SACOLEIRO VAI A PÉ • NÃO ACEITAMOS DEVOLUÇÃO, SÓ ORAÇÃO 🔥</span>
+  </div>
+
+  <header>
+    <h1>🇵🇾 Paraguai <span>Express</span></h1>
+    <button id="btn-carrinho" onclick="abrirCarrinho()">🛒 Sacola <b id="contador">0</b></button>
+  </header>
+
+  <section class="hero">
+    <h2>Achadinhos que a Receita Federal não quer que você veja</h2>
+    <p>Qualidade duvidosa, preço indiscutível.</p>
+    <a href="#produtos" class="btn">Ver as ofertas</a>
+  </section>
+
+  <main>
+    <h2 class="titulo">Os mais vendidos (e mais suspeitos)</h2>
+    <div id="produtos" class="grid"></div>
+  </main>
+
+  <aside id="carrinho" class="fechado">
+    <div class="topo-carrinho">
+      <h3>Sua sacola</h3>
+      <button onclick="fecharCarrinho()">✖</button>
+    </div>
+    <div id="itens"></div>
+    <div class="rodape-carrinho">
+      <p>Frete: <b>R$ 0,00</b> <small>(o sacoleiro vai a pé)</small></p>
+      <p class="total">Total: <b id="total">R$ 0,00</b></p>
+      <button class="btn" onclick="finalizar()">Passar na Ponte da Amizade</button>
+    </div>
+  </aside>
+  <div id="fundo" onclick="fecharCarrinho()"></div>
+
+  <div id="toast"></div>
+
+  <a href="oculto.html" class="botao-secreto" title="psiu...">🕵️</a>
+
+  <footer>
+    <p>Este site é uma piada. Nenhum produto foi contrabandeado durante a criação desta página. 😇</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
