@@ -4,7 +4,7 @@ const linhas = [
   "Iniciando o Depósito Secreto...",
   "Carregando 8 produtos 'originais'...",
   "Ponte da Amizade: liberada (por enquanto)",
-  "Fiscal: distraído com um pastel",
+  "Fiscal: distraído com um pastel e caldo de",
   "Cofre: R$ 12,40 em moedas de 1 real",
   "",
   "Bem-vindo, sacoleiro. Você não deveria estar aqui.",

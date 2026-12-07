@@ -18,10 +18,10 @@ const frasesFinal = [
 ];
 
 const frasesToast = [
-  "Adicionado! O sacoleiro agradece. 🤝",
-  "Boa escolha! (talvez) 😬",
-  "Mais um para a sacola! A fiscalização já está sabendo. 👀",
-  "Adicionado! Original* (*quase). ✅"
+  "Adicionado! O sacoleiro agradece. ",
+  "Boa escolha! (talvez) ",
+  "Mais um para a sacola! A fiscalização já está sabendo. ",
+  "Adicionado! Original* (*quase). "
 ];
 
 let carrinho = {};
