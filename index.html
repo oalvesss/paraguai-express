@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
   <title>Paraguai Express - Achadinhos</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -31,10 +31,10 @@
     <div id="produtos" class="grid"></div>
   </main>
 
-  <aside id="carrinho" class="fechado">
+  <aside id="carrinho">
     <div class="topo-carrinho">
       <h3>Sua sacola</h3>
-      <button onclick="fecharCarrinho()">✖</button>
+      <button onclick="fecharCarrinho()" aria-label="Fechar">✖</button>
     </div>
     <div id="itens"></div>
     <div class="rodape-carrinho">
