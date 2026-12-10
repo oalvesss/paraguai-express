@@ -25,9 +25,10 @@ const frasesToast = [
 ];
 
 let carrinho = {};
+const porId = Object.fromEntries(produtos.map((p) => [p.id, p]));
 
 const $ = (id) => document.getElementById(id);
-const formatar = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const reais = (valor) => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
 
 // Monta os cards uma única vez
@@ -37,8 +38,8 @@ $("produtos").innerHTML = produtos.map((p) => `
     <img src="${p.foto}" alt="${p.nome}" loading="lazy">
     <h3>${p.nome}</h3>
     <p class="frase">${p.frase}</p>
-    <div class="de">De ${formatar(p.de)}</div>
-    <div class="por">Por ${formatar(p.por)}</div>
+    <div class="de">De ${reais(p.de)}</div>
+    <div class="por">Por ${reais(p.por)}</div>
     <button class="btn" onclick="adicionar(${p.id})">Quero! 🛒</button>
   </div>`).join("");
 
@@ -58,31 +59,26 @@ function atualizarCarrinho() {
   let total = 0;
   let qtd = 0;
 
-  $("itens").innerHTML = Object.entries(carrinho).map(([id, n]) => {
-    const p = produtos.find((x) => x.id == id);
+  const itens = Object.entries(carrinho).map(([id, n]) => {
+    const p = porId[id];
     total += p.por * n;
     qtd += n;
     return `
       <div class="item">
         <span><img class="mini" src="${p.foto}" alt="${p.nome}"> ${p.nome} x${n}</span>
-        <span>${formatar(p.por * n)}</span>
+        <span>${reais(p.por * n)}</span>
         <button onclick="remover(${p.id})">−</button>
       </div>`;
-  }).join("") || '<p class="vazio">Sua sacola está vazia, igual a carteira do sacoleiro no domingo. 🦗</p>';
+  });
 
-  $("total").textContent = formatar(total);
+  $("itens").innerHTML = itens.join("") ||
+    '<p class="vazio">Sua sacola está vazia, igual a carteira do sacoleiro no domingo. 🦗</p>';
+  $("total").textContent = reais(total);
   $("contador").textContent = qtd;
 }
 
-function abrirCarrinho() {
-  $("carrinho").classList.remove("fechado");
-  $("fundo").classList.add("ativo");
-}
-
-function fecharCarrinho() {
-  $("carrinho").classList.add("fechado");
-  $("fundo").classList.remove("ativo");
-}
+function abrirCarrinho() { document.body.classList.add("carrinho-aberto"); }
+function fecharCarrinho() { document.body.classList.remove("carrinho-aberto"); }
 
 function finalizar() {
   if (!Object.keys(carrinho).length) {
@@ -94,12 +90,13 @@ function finalizar() {
   fecharCarrinho();
 }
 
+let timerToast;
 function toast(msg) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("mostrar");
-  clearTimeout(t.timer);
-  t.timer = setTimeout(() => t.classList.remove("mostrar"), 2200);
+  clearTimeout(timerToast);
+  timerToast = setTimeout(() => t.classList.remove("mostrar"), 2200);
 }
 
 atualizarCarrinho();
